@@ -51,6 +51,10 @@ Shared `lib/` math is used by API routes so spotty-signal fallbacks stay honest 
 
 PantryCheck is an agentic pantry coach: it plans meals only from foods you have (or a strict budget stub), then a deterministic auditor verifies USDA macros and checks FDA/FSIS recalls before anything is shown. Adaption trains the domain-constrained planner; TypeScript enforces hard nutrition and safety guarantees — a hybrid neuro-symbolic loop. Compare mode shows raw LLM hallucination vs PantryCheck’s USDA + Safety Verified plan.
 
+## Submission (LaunchHacks V)
+
+Step-by-step Devpost checklist, GitHub push commands, and the **2-minute screen-recording script**: **[SUBMISSION.md](./SUBMISSION.md)** (video outline also in [`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md)).
+
 ## Disclaimer
 
 Educational tool only — **not medical advice**. Costs are approximate. Recall matches usually require checking **brand/lot** on official FDA/FSIS pages.
