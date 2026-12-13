@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PantryCheck — End-to-End Execution Plan</title>
+  <style>
+    :root {
+      --bg: #FFFDF8;
+      --surface: #fff;
+      --text: #1a1a1a;
+      --muted: #6b7280;
+      --border: #e8e4dc;
+      --citrus: #f59e0b;
+      --leaf: #16a34a;
+      --berry: #e11d48;
+      --teal: #0d9488;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, #fff7ed, #ecfdf5);
+      border-bottom: 1px solid var(--border);
+      padding: 2.5rem 1.5rem 2rem;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 1.5rem 3rem; }
+    h1 { margin: 0 0 0.35rem; font-size: 2rem; }
+    .tagline { color: var(--muted); font-size: 1.05rem; margin: 0; }
+    .badges { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .badge {
+      font-size: 0.75rem; font-weight: 600;
+      padding: 0.25rem 0.65rem; border-radius: 999px;
+      background: #fff; border: 1px solid var(--border);
+    }
+    .badge.ok { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+    .badge.warn { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .badge.no { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,253,248,0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+      display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem;
+      font-size: 0.9rem;
+    }
+    nav a { color: var(--teal); text-decoration: none; font-weight: 600; }
+    nav a:hover { text-decoration: underline; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem 1.5rem;
+      margin: 1.25rem 0;
+    }
+    h2 { margin: 0 0 0.75rem; font-size: 1.25rem; color: #111; }
+    h3 { margin: 1.1rem 0 0.4rem; font-size: 1rem; }
+    ul, ol { margin: 0.4rem 0 0; padding-left: 1.25rem; }
+    li { margin: 0.3rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin-top: 0.5rem; }
+    th, td { border: 1px solid var(--border); padding: 0.55rem 0.65rem; text-align: left; vertical-align: top; }
+    th { background: #fafaf9; }
+    code, pre {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.82rem;
+    }
+    pre {
+      background: #1a1a1a; color: #e5e7eb;
+      padding: 1rem; border-radius: 8px; overflow-x: auto;
+    }
+    .loop {
+      display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;
+      margin: 0.75rem 0;
+    }
+    .loop span {
+      background: #ecfdf5; border: 1px solid #bbf7d0; color: #166534;
+      padding: 0.35rem 0.6rem; border-radius: 8px; font-size: 0.85rem; font-weight: 600;
+    }
+    .loop .arrow { background: transparent; border: none; color: var(--muted); }
+    footer { color: var(--muted); font-size: 0.85rem; text-align: center; padding: 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap" style="padding-bottom:0">
+      <h1>PantryCheck</h1>
+      <p class="tagline">AI plans your pantry meals; our deterministic auditor refuses to let it lie.</p>
+      <div class="badges">
+        <span class="badge ok">LaunchHacks V</span>
+        <span class="badge ok">Best Use of Adaption</span>
+        <span class="badge ok">Scope LOCKED</span>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#overview">Overview</a>
+    <a href="#agenda">Agenda</a>
+    <a href="#stack">Tech stack</a>
+    <a href="#structure">Folders</a>
+    <a href="#features">Features</a>
+    <a href="#limits">Limitations</a>
+    <a href="#missing">Missing</a>
+    <a href="#env">Env</a>
+    <a href="#demo">Demo / Devpost</a>
+    <a href="#agent">Agent prompt</a>
+  </nav>
+
+  <div class="wrap">
+    <section id="overview">
+      <h2>1. Overview</h2>
+      <p><strong>PantryCheck</strong> is an agentic pantry &amp; budget coach: it plans meals only from selected staples (or a budget stub), then verifies macros against USDA data and checks FDA/FSIS recalls before showing results.</p>
+      <div class="loop">
+        <span>Adaption plan</span><span class="arrow">→</span>
+        <span>USDA + allergen audit</span><span class="arrow">→</span>
+        <span>Slot-safe repair</span><span class="arrow">→</span>
+        <span>FDA/FSIS Recall Shield</span><span class="arrow">→</span>
+        <span>Show / honest refusal</span>
+      </div>
+      <h3>Neuro-symbolic pitch</h3>
+      <ul>
+        <li><strong>Neural:</strong> Adaption Tiny planner (domain-constrained pantry subsets + meal_slot)</li>
+        <li><strong>Symbolic:</strong> Shared TS auditor + recall tools + fallbacks (guarantees)</li>
+      </ul>
+    </section>
+
+    <section id="agenda">
+      <h2>2. End-to-end execution agenda (tonight)</h2>
+      <ol>
+        <li>Scaffold Next.js (App Router) + Tailwind + shadcn · light colorful theme</li>
+        <li>Create <code>data/staples.ts</code> (~30 as-consumed USDA staples + cost, allergens, meal_slot, prepNote)</li>
+        <li>Write <code>scripts/generate_seed.py</code> → Adaption JSONL (Python computes totals, never LLM)</li>
+        <li>Shared <code>lib/</code>: planner (Adaption + fallback), auditor, repair, recallShield</li>
+        <li>API routes: <code>/api/plan</code>, <code>/api/audit</code>, <code>/api/compare</code>, <code>/api/recalls</code></li>
+        <li>UI: Cook from Pantry (chips, goals, allergens, meals, ± servings, Compare)</li>
+        <li>Stubs: Shop on a Budget, Safety tab, Photo/Voice fast-fill</li>
+        <li>Polish: Prep Ahead toggle, Save Plan (localStorage)</li>
+        <li>Resilience: recall cache 6–12h + static Dec 2026 fallback; Adaption timeout → local planner</li>
+        <li>README, disclaimer, .env.example · deploy Vercel · Devpost + video</li>
+      </ol>
+    </section>
+
+    <section id="stack">
+      <h2>3. Tech stack</h2>
+      <table>
+        <tr><th>Layer</th><th>Choice</th></tr>
+        <tr><td>Frontend</td><td>Next.js App Router, React, Tailwind, shadcn/ui</td></tr>
+        <tr><td>Theme</td><td>Light + colorful (citrus / leaf / berry / teal)</td></tr>
+        <tr><td>Deploy</td><td>Vercel</td></tr>
+        <tr><td>Planner model</td><td>Adaption Labs (Tiny) + deterministic fallback</td></tr>
+        <tr><td>Nutrition truth</td><td>Bundled USDA as-consumed staples (optional live FDC later)</td></tr>
+        <tr><td>Safety</td><td>openFDA Food Enforcement + USDA FSIS Recall API</td></tr>
+        <tr><td>Persistence</td><td>Browser localStorage only (no auth / no DB)</td></tr>
+        <tr><td>Seed (dev)</td><td>Python for Adaption upload JSONL</td></tr>
+      </table>
+    </section>
+
+    <section id="structure">
+      <h2>4. Folder structure</h2>
+<pre>pantrycheck/
+├── README.md
+├── .env.example
+├── package.json
+├── data/
+│   ├── staples.ts
+│   ├── recall-fallback.json
+│   └── adapt_seed.jsonl
+├── scripts/
+│   └── generate_seed.py
+├── lib/
+│   ├── schema.ts
+│   ├── planner.ts
+│   ├── auditor.ts
+│   └── recallShield.ts
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx
+│   ├── globals.css
+│   └── api/...
+└── components/...</pre>
+    </section>
+
+    <section id="features">
+      <h2>5. Feature matrix</h2>
+      <table>
+        <tr><th>Feature</th><th>Status</th></tr>
+        <tr><td>Cook from Pantry + USDA audit + repair</td><td><span class="badge ok">MUST</span></td></tr>
+        <tr><td>Recall Shield + cache/fallback</td><td><span class="badge ok">MUST</span></td></tr>
+        <tr><td>Compare (LLM red vs verified green)</td><td><span class="badge ok">MUST</span></td></tr>
+        <tr><td>Adaption + local fallback planner</td><td><span class="badge ok">MUST</span></td></tr>
+        <tr><td>Shop / Safety / Photo-Voice</td><td><span class="badge warn">STUB</span></td></tr>
+        <tr><td>Prep Ahead + Save Plan</td><td><span class="badge warn">POLISH</span></td></tr>
+        <tr><td>PWA / auth / live grocery prices</td><td><span class="badge no">OUT</span></td></tr>
+      </table>
+    </section>
+
+    <section id="limits">
+      <h2>6. Limitations</h2>
+      <ul>
+        <li>Not medical advice</li>
+        <li>Closed staple world (~30 items)</li>
+        <li>Recalls are brand/lot — show “check package,” don’t blanket-ban</li>
+        <li>Costs are approximate</li>
+        <li>Spotty-signal fallback ≠ full airplane-mode offline without PWA</li>
+      </ul>
+    </section>
+
+    <section id="missing">
+      <h2>7. Still missing</h2>
+      <ul>
+        <li>Adaption API key + training run after seed exists</li>
+        <li>Vercel deploy + demo video + Devpost submit</li>
+        <li>Post-MVP: more staples, barcode/lot, live prices, PWA</li>
+      </ul>
+    </section>
+
+    <section id="env">
+      <h2>8. Environment</h2>
+<pre>ADAPTION_API_KEY=
+USDA_API_KEY=
+OPENFDA_API_KEY=
+NEXT_PUBLIC_APP_URL=http://localhost:3000</pre>
+    </section>
+
+    <section id="demo">
+      <h2>9. Demo script</h2>
+      <ol>
+        <li>Select staples → protein/budget</li>
+        <li>Generate → USDA + Safety Verified</li>
+        <li>Recall banner if eggs/chicken hit</li>
+        <li>Compare red vs green</li>
+      </ol>
+    </section>
+
+    <section id="agent">
+      <h2>10. Build status</h2>
+      <p>This plan is the source of truth. App lives in <code>/pantrycheck</code> (or repo root).</p>
+    </section>
+  </div>
+  <footer>PantryCheck · LaunchHacks V · Scope locked</footer>
+</body>
+</html>
