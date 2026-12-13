@@ -1,0 +1,47 @@
+[
+  {
+    "source": "FDA",
+    "title": "Certain Millville / Malt-O-Meal / Great Value cereals — undeclared allergen / contamination alert (demo snapshot)",
+    "reason": "Cereal recall watch — check brand and lot codes",
+    "keywords": ["cereal", "oat", "oatmeal"],
+    "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "date": "2026-12-01",
+    "severity": "check_lot"
+  },
+  {
+    "source": "FDA",
+    "title": "Herbal teas / powders — Salmonella risk (demo snapshot)",
+    "reason": "Salmonella — verify product against FDA enforcement reports",
+    "keywords": ["tea", "powder", "supplement"],
+    "url": "https://api.fda.gov/food/enforcement.json",
+    "date": "2026-11-20",
+    "severity": "check_lot"
+  },
+  {
+    "source": "FSIS",
+    "title": "Chicken sausage / poultry products — FSIS public health alert (demo snapshot)",
+    "reason": "Poultry product alert — check brand/lot; cook poultry to 165°F",
+    "keywords": ["chicken", "poultry", "sausage", "turkey"],
+    "url": "https://www.fsis.usda.gov/recalls-alerts",
+    "date": "2026-12-05",
+    "severity": "check_lot"
+  },
+  {
+    "source": "CDC/FSIS",
+    "title": "Shell eggs — multistate investigation watch (demo snapshot)",
+    "reason": "Egg safety alert — check brand/lot; cook eggs thoroughly",
+    "keywords": ["egg", "shell egg"],
+    "url": "https://www.fsis.usda.gov/fsis/api/recall/v/1",
+    "date": "2026-12-08",
+    "severity": "check_lot"
+  },
+  {
+    "source": "FDA",
+    "title": "Frozen blueberries / berries — outbreak-linked recall watch (demo snapshot)",
+    "reason": "Frozen berry recall watch — check brand and lot",
+    "keywords": ["berry", "blueberry", "frozen berry"],
+    "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts",
+    "date": "2026-11-28",
+    "severity": "check_lot"
+  }
+]
