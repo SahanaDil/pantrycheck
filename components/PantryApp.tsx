@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   STAPLES,
   getStapleIcon,
+  getStapleShortLabel,
   type Allergen,
   type Staple,
 } from "@/data/staples";
@@ -96,6 +97,51 @@ const MEAL_ACCENT: Record<string, string> = {
   dinner: "from-indigo-400 to-violet-500",
   snack: "from-rose-300 to-pink-400",
 };
+
+const PANTRY_PRESETS: { id: string; label: string; ids: string[] }[] = [
+  {
+    id: "demo",
+    label: "Demo Default",
+    ids: [
+      "oats_cooked",
+      "eggs_scrambled",
+      "banana_raw",
+      "chicken_breast_cooked",
+      "brown_rice_cooked",
+      "black_beans_cooked",
+      "spinach_raw",
+      "broccoli_cooked",
+    ],
+  },
+  {
+    id: "student",
+    label: "Student Budget",
+    ids: [
+      "oats_cooked",
+      "eggs_scrambled",
+      "banana_raw",
+      "brown_rice_cooked",
+      "black_beans_cooked",
+      "carrots_raw",
+      "peanut_butter",
+      "potato_boiled",
+    ],
+  },
+  {
+    id: "protein",
+    label: "High Protein",
+    ids: [
+      "chicken_breast_cooked",
+      "greek_yogurt_plain",
+      "eggs_scrambled",
+      "canned_tuna_water",
+      "cottage_cheese",
+      "turkey_breast_cooked",
+      "lentils_cooked",
+      "almonds_raw",
+    ],
+  },
+];
 
 const SAVED_KEY = "pantrycheck_saved";
 
@@ -469,9 +515,7 @@ export default function PantryApp() {
                   {a.source} · Check brand/lot
                 </div>
                 <div className="mt-1 font-semibold text-stone-900">{a.title}</div>
-                <p className="mt-1 text-sm text-stone-600">
-                  {typeof a.reason === "string" ? a.reason : Array.isArray(a.reason) ? a.reason.join(", ") : ""}
-                </p>
+                <p className="mt-1 text-sm text-stone-600">{a.reason}</p>
                 {a.matchedStapleIds && a.matchedStapleIds.length > 0 && (
                   <p className="mt-1 text-xs font-medium text-rose-700">
                     Matched pantry: {a.matchedStapleIds.join(", ")}
@@ -497,7 +541,7 @@ export default function PantryApp() {
       {tab === "cook" && (
         <>
           <section className="card mb-6 animate-fade-up">
-            <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <h2 className="font-display text-2xl font-semibold text-stone-900">
                   Your pantry
@@ -507,13 +551,29 @@ export default function PantryApp() {
                   staples selected
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setFastFillOpen(true)}
-                className="rounded-full border border-dashed border-emerald-400 bg-emerald-50 px-4 py-2 text-sm font-bold text-emerald-700 hover:bg-emerald-100"
-              >
-                📷 Photo / Voice Fast-Fill
-              </button>
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                {PANTRY_PRESETS.map((preset) => (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    onClick={() => {
+                      setSelected(preset.ids);
+                      setToast(`Applied “${preset.label}”`);
+                      setTimeout(() => setToast(null), 2200);
+                    }}
+                    className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-800 hover:bg-amber-100"
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => setFastFillOpen(true)}
+                  className="rounded-full border border-dashed border-emerald-400 bg-emerald-50 px-4 py-2 text-sm font-bold text-emerald-700 hover:bg-emerald-100"
+                >
+                  📷 Photo / Voice Fast-Fill
+                </button>
+              </div>
             </div>
 
             <div className="mt-5 space-y-4">
@@ -528,6 +588,7 @@ export default function PantryApp() {
                     <div className="flex flex-wrap gap-2">
                       {items.map((s) => {
                         const on = selected.includes(s.id);
+                        const short = getStapleShortLabel(s.id);
                         return (
                           <button
                             key={s.id}
@@ -536,7 +597,7 @@ export default function PantryApp() {
                             aria-label={`${s.name}${on ? ", selected" : ""}`}
                             aria-pressed={on}
                             onClick={() => toggleStaple(s.id)}
-                            className={`relative flex h-14 w-14 flex-col items-center justify-center rounded-2xl border text-2xl transition ${
+                            className={`relative flex w-[4.75rem] flex-col items-center justify-center gap-0.5 rounded-2xl border px-1.5 py-2 transition ${
                               on
                                 ? "border-amber-500 bg-amber-500 text-white shadow-md ring-2 ring-amber-300"
                                 : "border-stone-200 bg-white text-stone-700 shadow-sm hover:border-amber-300 hover:bg-amber-50"
@@ -547,7 +608,16 @@ export default function PantryApp() {
                                 ✓
                               </span>
                             )}
-                            <span aria-hidden>{getStapleIcon(s.id)}</span>
+                            <span className="text-xl leading-none" aria-hidden>
+                              {getStapleIcon(s.id)}
+                            </span>
+                            <span
+                              className={`max-w-full truncate text-center text-[11px] font-semibold leading-tight ${
+                                on ? "text-white" : "text-stone-600"
+                              }`}
+                            >
+                              {short}
+                            </span>
                             {s.prepNote && prepAhead ? (
                               <span className="absolute -bottom-1 text-[10px]">🌙</span>
                             ) : null}
@@ -559,6 +629,30 @@ export default function PantryApp() {
                 );
               })}
             </div>
+
+            {selected.length > 0 && (
+              <div className="mt-5 rounded-xl border border-stone-100 bg-stone-50/80 px-3 py-2.5">
+                <p className="mb-2 text-[11px] font-bold uppercase tracking-wide text-stone-400">
+                  Selected staples
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {selected.map((id) => (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => toggleStaple(id)}
+                      className="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-white px-2.5 py-1 text-xs font-semibold text-stone-700 shadow-sm hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700"
+                      aria-label={`Remove ${getStapleShortLabel(id)}`}
+                    >
+                      {getStapleShortLabel(id)}
+                      <span aria-hidden className="text-stone-400">
+                        ×
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="mt-6 grid gap-3 md:grid-cols-3">
               <MetricSlider
