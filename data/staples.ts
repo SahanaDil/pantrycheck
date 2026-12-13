@@ -543,34 +543,68 @@ export const STAPLE_BY_ID: Record<string, Staple> = Object.fromEntries(
 export const STAPLE_ICONS: Record<string, string> = {
   oats_cooked: "🥣",
   eggs_scrambled: "🍳",
-  greek_yogurt_plain: "🥛",
+  greek_yogurt_plain: "🍦",
   banana_raw: "🍌",
   peanut_butter: "🥜",
   chicken_breast_cooked: "🍗",
-  brown_rice_cooked: "🍚",
+  brown_rice_cooked: "🌾",
   black_beans_cooked: "🫘",
-  lentils_cooked: "🫘",
+  lentils_cooked: "🟠",
   broccoli_cooked: "🥦",
   spinach_raw: "🥬",
   sweet_potato_baked: "🍠",
-  canned_tuna_water: "🐟",
+  canned_tuna_water: "🥫",
   whole_wheat_bread: "🍞",
   apple_raw: "🍎",
   almonds_raw: "🌰",
   milk_lowfat: "🥛",
   olive_oil: "🫒",
-  cottage_cheese: "🧀",
-  tofu_firm: "⬜",
-  quinoa_cooked: "🌾",
-  chickpeas_cooked: "🟡",
+  cottage_cheese: "🫙",
+  tofu_firm: "🧊",
+  quinoa_cooked: "🌱",
+  chickpeas_cooked: "🧆",
   carrots_raw: "🥕",
   frozen_berries: "🫐",
   turkey_breast_cooked: "🦃",
   potato_boiled: "🥔",
   cheddar_cheese: "🧀",
-  hummus: "🥣",
+  hummus: "🥙",
   orange_raw: "🍊",
   eggs_hard_boiled: "🥚",
+};
+
+/** Short 1–2 word tile labels (UI only). */
+export const STAPLE_SHORT_LABEL: Record<string, string> = {
+  oats_cooked: "Oats",
+  eggs_scrambled: "Eggs",
+  greek_yogurt_plain: "Greek Yogurt",
+  banana_raw: "Banana",
+  peanut_butter: "Peanut Butter",
+  chicken_breast_cooked: "Chicken",
+  brown_rice_cooked: "Brown Rice",
+  black_beans_cooked: "Black Beans",
+  lentils_cooked: "Lentils",
+  broccoli_cooked: "Broccoli",
+  spinach_raw: "Spinach",
+  sweet_potato_baked: "Sweet Potato",
+  canned_tuna_water: "Canned Tuna",
+  whole_wheat_bread: "Wheat Bread",
+  apple_raw: "Apple",
+  almonds_raw: "Almonds",
+  milk_lowfat: "1% Milk",
+  olive_oil: "Olive Oil",
+  cottage_cheese: "Cottage",
+  tofu_firm: "Tofu",
+  quinoa_cooked: "Quinoa",
+  chickpeas_cooked: "Chickpeas",
+  carrots_raw: "Carrots",
+  frozen_berries: "Berries",
+  turkey_breast_cooked: "Turkey",
+  potato_boiled: "Potato",
+  cheddar_cheese: "Cheddar",
+  hummus: "Hummus",
+  orange_raw: "Orange",
+  eggs_hard_boiled: "Boiled Eggs",
 };
 
 export function getStaple(id: string): Staple | undefined {
@@ -579,4 +613,8 @@ export function getStaple(id: string): Staple | undefined {
 
 export function getStapleIcon(id: string): string {
   return STAPLE_ICONS[id] ?? "🍽️";
+}
+
+export function getStapleShortLabel(id: string): string {
+  return STAPLE_SHORT_LABEL[id] ?? STAPLE_BY_ID[id]?.name ?? id;
 }
