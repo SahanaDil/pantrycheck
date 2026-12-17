@@ -6,3 +6,13 @@ out
 .DS_Store
 *.log
 .vercel
+
+# Local Adaption cleanup dumps (keep adapt_seed.jsonl only)
+data/adapt_cleaned.jsonl
+data/adapt_closed_world*.jsonl
+data/adapt_pantry_final.jsonl
+scripts/clean_pantry_pass*.mjs
+
+# Editor / agent clutter
+.cursor/
+*.local.md

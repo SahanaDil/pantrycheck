@@ -4,6 +4,8 @@
 
 Agentic pantry coach for LaunchHacks V — Adaption-trained planner + USDA macro audit + FDA/FSIS Recall Shield. No login. Vercel-ready.
 
+![PantryCheck — pantry pyramid, goals, USDA-verified meals + Recall Watch](docs/pantrycheck-demo.png)
+
 ## Why
 
 Students and families ask AI for cheap high-protein meals from what’s in the kitchen — and AI lies: fake protein math, ingredients you don’t own, zero recall awareness. PantryCheck closes the loop:
