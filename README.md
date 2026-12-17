@@ -4,7 +4,13 @@
 
 Agentic pantry coach for LaunchHacks V — Adaption-trained planner + USDA macro audit + FDA/FSIS Recall Shield. No login. Vercel-ready.
 
+### Product app (auditor + Recall Shield)
+
 ![PantryCheck — pantry pyramid, goals, USDA-verified meals + Recall Watch](docs/pantrycheck-demo.png)
+
+### Adaption-trained planner ([live demo](https://pantrycheck.adaptionlabs.app))
+
+![Adaption Pantry Meal Planner — single-shot JSON from pantry + targets](docs/adaption-demo.png)
 
 ## Why
 
