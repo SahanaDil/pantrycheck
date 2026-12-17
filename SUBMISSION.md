@@ -7,7 +7,7 @@
 | 1 | Project name | PantryCheck |
 | 2 | Tagline | AI plans your pantry meals; our deterministic auditor refuses to let it lie. |
 | 3 | Writeup | Copy from [below](#devpost-writeup-copy-paste) |
-| 4 | Demo video | Live screen recording — see [`docs/VIDEO_SCRIPT.md`](docs/VIDEO_SCRIPT.md) |
+| 4 | Demo video | Live screen recording of the real app (Cook → Generate → Compare → Recall Watch → Adaption demo) |
 | 5 | Demo link | Vercel URL, or Adaption app, or clone + `npm run dev` |
 | 6 | GitHub | https://github.com/SahanaDil/pantrycheck |
 | 7 | Built with | Next.js, TypeScript, Tailwind, Adaption Labs, openFDA, FSIS |
